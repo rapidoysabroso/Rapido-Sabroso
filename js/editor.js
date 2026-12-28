@@ -1,6 +1,9 @@
 "use strict";
 
-const API_BASE = window.API_BASE || "https://rapido-sabroso.onrender.com";
+const API_BASE =
+  window.API_BASE ||
+  "https://rapido-sabroso.onrender.com" ||
+  "https://rapido-sabroso-3nsy.onrender.com";
 
 const loginSection = document.getElementById("loginSection");
 const editorSection = document.getElementById("editorSection");
