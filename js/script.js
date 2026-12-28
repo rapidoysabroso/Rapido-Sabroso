@@ -310,7 +310,7 @@ async function cargarJson(url) {
   }
 }
 // Función para buscar una descripción por su identificador
-async function buscarDescripcion2(identificador, titu, archivo) {
+async function buscarDescripcion3(identificador, titu, archivo) {
   const datos = await cargarJson("assets/" + archivo + ".json");
   if (titu === "precios") {
     if (datos && datos.precios && datos.precios[identificador]) {
@@ -324,6 +324,16 @@ async function buscarDescripcion2(identificador, titu, archivo) {
     } else {
       return "Identificador no encontrado.";
     }
+  }
+}
+
+async function buscarDescripcion2(identificador, titu, archivo) {
+  if (titu === "precios") {
+    return datosMenu.precios?.[identificador] ?? "Descripción no encontrada.";
+  } else {
+    return (
+      datosMenu.descripciones?.[identificador] ?? "Identificador no encontrado."
+    );
   }
 }
 //funcion que carga la foto del about
@@ -448,6 +458,11 @@ async function cargarProductos3(tipoPermitido = "comida") {
 
 // Funcion nueva para cargar productos desde la API
 async function cargarProductos(tipoPermitido = "comida") {
+  let datosMenu = {
+    productos: [],
+    precios: {},
+    descripciones: {},
+  };
   const contenedor = document.getElementById("menu-section");
   contenedor.innerHTML = "";
 
@@ -459,9 +474,11 @@ async function cargarProductos(tipoPermitido = "comida") {
     }
 
     const data = await res.json();
-    console.log("Respuesta del backend:", data);
+    datosMenu = await res.json();
+    //console.log("Respuesta del backend:", data);
 
-    const productosFiltrados = data.productos.filter(
+    //const productosFiltrados = data.productos.filter(
+    const productosFiltrados = datosMenu.productos.filter(
       (prod) => prod.tipo === tipoPermitido,
     );
 

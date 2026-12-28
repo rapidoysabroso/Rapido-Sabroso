@@ -126,16 +126,21 @@ def obtener_productos_publicos():
     try:
 
         productos, _ = leer_json_github(PRODUCTOS_PATH)
-        # productos, _ = leer_json_github(PRODUCTOS_PATH)
+        precios, _ = leer_json_github(PRECIOS_PATH)
+        descripciones, _ = leer_json_github(DESCRIPCIONES_PATH)
 
-        # if error:
-        #     return jsonify({"ok": False, "error": error}), 500
-
-        return jsonify({"ok": True, "productos": productos.get("productos", [])})
+        return jsonify(
+            {
+                "ok": True,
+                "productos": productos.get("productos", []),
+                "precios": precios.get("precios", {}),
+                "descripciones": descripciones.get("descripciones", {}),
+            }
+        )
 
     except Exception as error:
 
-        app.logger.exception("Error obteniendo productos públicos")
+        app.logger.exception("Error obteniendo datos públicos")
 
         return jsonify({"ok": False, "error": str(error)}), 500
 
