@@ -120,21 +120,21 @@ def cargar_productos_github():
         raise
 
 
-@app.route("/api/productos", methods=["GET"])
-def obtener_productos():
+# @app.route("/api/productos", methods=["GET"])
+# def obtener_productos():
 
-    try:
-        productos = cargar_productos_github()
+#     try:
+#         productos = cargar_productos_github()
 
-        return jsonify(productos), 200
+#         return jsonify(productos), 200
 
-    except Exception as e:
-        return (
-            jsonify(
-                {"error": "No se pudieron cargar los productos", "detalle": str(e)}
-            ),
-            500,
-        )
+#     except Exception as e:
+#         return (
+#             jsonify(
+#                 {"error": "No se pudieron cargar los productos", "detalle": str(e)}
+#             ),
+#             500,
+#         )
 
 
 def github_url(path):
