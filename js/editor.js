@@ -139,7 +139,7 @@ function mostrarEditor() {
    CARGAR DATOS
 ===================================================== */
 
-async function cargarDatos() {
+async function cargarDatos2() {
   try {
     const [productosRes, preciosRes, descripcionesRes] = await Promise.all([
       fetch("assets/productos.json"),
@@ -160,6 +160,32 @@ async function cargarDatos() {
     precios = preciosData.precios || {};
 
     descripciones = descripcionesData.descripciones || {};
+
+    mostrarProductos();
+  } catch (error) {
+    console.error("Error cargando productos:", error);
+  }
+}
+
+async function cargarDatos() {
+  try {
+    // Si ya tenemos los datos, no volver a descargarlos
+    if (productos.length && Object.keys(precios).length) {
+      mostrarProductos();
+      return;
+    }
+
+    const res = await fetch(`${API_BASE}/api/productos`);
+
+    if (!res.ok) {
+      throw new Error(`Error HTTP: ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    productos = data.productos || [];
+    precios = data.precios || {};
+    descripciones = data.descripciones || {};
 
     mostrarProductos();
   } catch (error) {
