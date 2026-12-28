@@ -452,7 +452,7 @@ async function cargarProductos(tipoPermitido = "comida") {
   contenedor.innerHTML = "";
 
   try {
-    const res = await fetch(`${API_BASE}/api/editor/productos`);
+    const res = await fetch(`${API_BASE}/api/productos`);
 
     if (!res.ok) {
       throw new Error(`Error HTTP: ${res.status}`);

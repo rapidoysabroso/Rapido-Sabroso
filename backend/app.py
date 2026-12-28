@@ -120,6 +120,25 @@ def cargar_productos_github():
         raise
 
 
+@app.get("/api/productos")
+def obtener_productos_publicos():
+
+    try:
+
+        productos, error = leer_json_github(PRODUCTOS_PATH)
+
+        if error:
+            return jsonify({"ok": False, "error": error}), 500
+
+        return jsonify({"ok": True, "productos": productos.get("productos", [])})
+
+    except Exception as error:
+
+        app.logger.exception("Error obteniendo productos públicos")
+
+        return jsonify({"ok": False, "error": str(error)}), 500
+
+
 # @app.route("/api/productos", methods=["GET"])
 # def obtener_productos():
 
