@@ -12,6 +12,12 @@ const plataforma = navigator.userAgent;
 
 const API_BASE = window.API_BASE || "https://rapido-sabroso-3nsy.onrender.com";
 
+let datosMenu = {
+  productos: [],
+  precios: {},
+  descripciones: {},
+};
+
 // async function cargarProductos() {
 
 //     try {
@@ -233,8 +239,27 @@ const esHome =
   path.endsWith("/index.html") ||
   path.includes("rapido_sabroso") ||
   path.includes("rapido-sabroso");
+
+async function iniciarMenu2() {
+  await cargarProductos();
+  await cargarBebidas();
+}
+let menuCargado = false;
+
+async function iniciarMenu() {
+  if (menuCargado) return;
+
+  await cargarProductos();
+  await cargarBebidas();
+
+  menuCargado = true;
+}
+
 //al cargar el documento
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  //console.log("Datos del menú cargados:", datosMenu2);
+  //await iniciarMenu();
+  //console.log("Datos del menú cargados:", datosMenu);
   cerrarImagenesAlScroll();
   if (esBebidas) {
     cargarBebidas();
@@ -458,11 +483,6 @@ async function cargarProductos3(tipoPermitido = "comida") {
 
 // Funcion nueva para cargar productos desde la API
 async function cargarProductos(tipoPermitido = "comida") {
-  let datosMenu = {
-    productos: [],
-    precios: {},
-    descripciones: {},
-  };
   const contenedor = document.getElementById("menu-section");
   contenedor.innerHTML = "";
 
@@ -473,8 +493,9 @@ async function cargarProductos(tipoPermitido = "comida") {
       throw new Error(`Error HTTP: ${res.status}`);
     }
 
-    const data = await res.json();
+    //const data = await res.json();
     datosMenu = await res.json();
+    //datosMenu2 = datosMenu; // Actualizamos la variable global datosMenu2
     //console.log("Respuesta del backend:", data);
 
     //const productosFiltrados = data.productos.filter(
@@ -517,6 +538,7 @@ async function cargarProductos(tipoPermitido = "comida") {
       contenedor.appendChild(article);
     });
 
+    //cargarBebidas(); // Cargar bebidas después de los productos
     cargarImg();
     inicializarDetalleMobile();
     CargaPrecios();
@@ -527,16 +549,27 @@ async function cargarProductos(tipoPermitido = "comida") {
 
 let imagenExpandida = false;
 async function cargarBebidas() {
+  //console.log("Datos del menú cargados:", datosMenu);
   const contenedor = document.getElementById("menu-section1");
   if (!contenedor) return;
 
   contenedor.innerHTML = "";
 
   try {
-    const res = await fetch("assets/productos.json");
-    const data = await res.json();
+    const res = await fetch(`${API_BASE}/api/productos`);
 
-    const bebidas = data.productos.filter((p) => p.tipo === "bebida");
+    if (!res.ok) {
+      throw new Error(`Error HTTP: ${res.status}`);
+    }
+
+    //const data = await res.json();
+    datosMenu = await res.json();
+    //const res = await fetch("assets/productos.json");
+    //const data = await res.json();
+
+    //const bebidas = data.productos.filter((p) => p.tipo === "bebida");
+    const bebidas = datosMenu.productos.filter((p) => p.tipo === "bebida");
+    //console.log("Bebidas cargadas:", bebidas);
 
     bebidas.forEach((prod) => {
       const div = document.createElement("div");

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
@@ -165,20 +165,20 @@
       };
 
       async function miFuncionAsync() {
-        const descripcion = await buscarDescripcion2(
+        const descripcion = await buscarDescripcion3(
           historia.id.toLowerCase(),
           "descripciones",
-          "descripciones"
+          "descripciones",
         );
-        const descripcion2 = await buscarDescripcion2(
+        const descripcion2 = await buscarDescripcion3(
           compromiso.id.toLowerCase(),
           "descripciones",
-          "descripciones"
+          "descripciones",
         );
-        const descripcion3 = await buscarDescripcion2(
+        const descripcion3 = await buscarDescripcion3(
           equipo.id.toLowerCase(),
           "descripciones",
-          "descripciones"
+          "descripciones",
         );
         historia.textContent = descripcion;
         compromiso.textContent = descripcion2;
