@@ -459,6 +459,7 @@ async function cargarProductos(tipoPermitido = "comida") {
     }
 
     const data = await res.json();
+    console.log("Respuesta del backend:", data);
 
     const productosFiltrados = data.productos.filter(
       (prod) => prod.tipo === tipoPermitido,
