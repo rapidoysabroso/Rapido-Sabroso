@@ -75,6 +75,68 @@ serializer = URLSafeTimedSerializer(SECRET_KEY, salt="rapido-y-sabroso-editor")
 # ============================================================
 
 
+def cargar_productos_github():
+    """
+    Obtiene los productos directamente desde GitHub.
+    """
+
+    import requests
+    import base64
+    import json
+    import os
+
+    owner = os.environ.get("GITHUB_OWNER")
+    repo = os.environ.get("GITHUB_REPO")
+    branch = os.environ.get("GITHUB_BRANCH", "main")
+    token = os.environ.get("GITHUB_TOKEN")
+
+    ruta = "assets/productos.json"
+
+    url = f"https://api.github.com/repos/{owner}/{repo}/contents/{ruta}"
+
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+
+    try:
+        respuesta = requests.get(
+            url, headers=headers, params={"ref": branch}, timeout=20
+        )
+
+        respuesta.raise_for_status()
+
+        contenido = base64.b64decode(respuesta.json()["content"]).decode("utf-8")
+
+        return json.loads(contenido)
+
+    except requests.RequestException as e:
+        print(f"Error al cargar productos desde GitHub: {e}")
+        raise
+
+    except (ValueError, KeyError) as e:
+        print(f"Error procesando productos.json: {e}")
+        raise
+
+
+@app.route("/api/productos", methods=["GET"])
+def obtener_productos():
+
+    try:
+        productos = cargar_productos_github()
+
+        return jsonify(productos), 200
+
+    except Exception as e:
+        return (
+            jsonify(
+                {"error": "No se pudieron cargar los productos", "detalle": str(e)}
+            ),
+            500,
+        )
+
+
 def github_url(path):
     """
     URL de la API de GitHub para un archivo.

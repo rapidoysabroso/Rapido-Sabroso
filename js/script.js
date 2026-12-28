@@ -10,6 +10,34 @@ const page = document.querySelector("#page a");
 //definimos constante plataforma
 const plataforma = navigator.userAgent;
 
+const API_BASE = window.API_BASE || "https://rapido-sabroso-3nsy.onrender.com";
+
+// async function cargarProductos() {
+
+//     try {
+
+//         const respuesta = await fetch(
+//             `${API_BASE}/api/productos`
+//         );
+
+//         if (!respuesta.ok) {
+//             throw new Error("Error al cargar productos");
+//         }
+
+//         const productos = await respuesta.json();
+
+//         console.log(productos);
+
+//         return productos;
+
+//     } catch (error) {
+
+//         console.error(error);
+//         return [];
+
+//     }
+// }
+
 //definimos la funcion onload
 //window.onload = function () {
 //metaContent.content = ContMeta;
@@ -77,7 +105,7 @@ const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".menu");
 const hahaha = document.getElementById("jaja");
 const todosss = document.querySelectorAll(
-  "div:not(.menu-container), header p, .menu-section"
+  "div:not(.menu-container), header p, .menu-section",
 );
 let tiene = "";
 //removemos la clase active
@@ -120,7 +148,7 @@ if (plataforma.includes("Win")) {
     });
     if (
       ["index", "Rapido-Sabroso", "Rapido_Sabroso", "bebidas", "about"].some(
-        (path) => window.location.pathname.includes(path)
+        (path) => window.location.pathname.includes(path),
       )
     ) {
       window.onscroll = function () {
@@ -221,7 +249,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const descripcion = await buscarDescripcion2(
         element.id.toLowerCase(),
         "precios",
-        "precios"
+        "precios",
       ); // Cambiar a otro identificador para probar
       element.textContent = "$" + descripcion;
     })();
@@ -243,7 +271,7 @@ function CargaPrecios() {
       const descripcion = await buscarDescripcion2(
         element.id.toLowerCase(),
         "precios",
-        "precios"
+        "precios",
       ); // Cambiar a otro identificador para probar
       element.textContent = "$" + descripcion;
     })();
@@ -363,7 +391,7 @@ function sisi() {
 }
 
 //let contenedor;
-async function cargarProductos(tipoPermitido = "comida") {
+async function cargarProductos3(tipoPermitido = "comida") {
   const contenedor = document.getElementById("menu-section");
   contenedor.innerHTML = ""; // limpieza por seguridad
 
@@ -372,7 +400,7 @@ async function cargarProductos(tipoPermitido = "comida") {
     const data = await res.json();
 
     const productosFiltrados = data.productos.filter(
-      (prod) => prod.tipo === tipoPermitido
+      (prod) => prod.tipo === tipoPermitido,
     );
 
     productosFiltrados.forEach((prod, index) => {
@@ -417,6 +445,68 @@ async function cargarProductos(tipoPermitido = "comida") {
     console.error("Error cargando productos:", error);
   }
 }
+
+// Funcion nueva para cargar productos desde la API
+async function cargarProductos(tipoPermitido = "comida") {
+  const contenedor = document.getElementById("menu-section");
+  contenedor.innerHTML = "";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/productos`);
+
+    if (!res.ok) {
+      throw new Error(`Error HTTP: ${res.status}`);
+    }
+
+    const data = await res.json();
+
+    const productosFiltrados = data.productos.filter(
+      (prod) => prod.tipo === tipoPermitido,
+    );
+
+    productosFiltrados.forEach((prod, index) => {
+      const article = document.createElement("article");
+      article.className = "menu-item";
+      article.id = `logo-item${index}`;
+
+      article.innerHTML = `
+        ${
+          prod.imagenes.principal
+            ? `
+          <img src="Imagenes/${prod.carpeta}/${prod.imagenes.principal}" 
+               class="${prod.id}" id="${prod.id}" fetchpriority="high">
+        `
+            : ""
+        }
+
+        <img src="Imagenes/fondo-img.avif" class="FondoImg">
+
+        <img src="Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
+
+        ${
+          prod.imagenes.texto
+            ? `
+          <img src="Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
+        `
+            : ""
+        }
+
+        <h3>${prod.titulo}</h3>
+        ${prod.descripcion ? `<p>${prod.descripcion}</p>` : ""}
+        <p class="price" id="${prod.id}"></p>
+      `;
+
+      contenedor.appendChild(article);
+    });
+
+    cargarImg();
+    inicializarDetalleMobile();
+    CargaPrecios();
+  } catch (error) {
+    console.error("Error cargando productos:", error);
+  }
+}
+
 let imagenExpandida = false;
 async function cargarBebidas() {
   const contenedor = document.getElementById("menu-section1");
@@ -636,7 +726,7 @@ function inicializarDetalleMobile() {
           const descripcion = await buscarDescripcion2(
             lklk.id.toLowerCase(),
             "descripciones",
-            "descripciones"
+            "descripciones",
           );
           const AreaDescription = document.querySelector("#descr");
           AreaDescription.textContent = descripcion;
@@ -691,7 +781,7 @@ function inicializarDetalleMobile() {
 
 function cargarMetaDescription(
   jsonPath = "assets/descripciones.json",
-  defaultPage = "index"
+  defaultPage = "index",
 ) {
   const metaTag = document.querySelector('meta[name="description"]');
   if (!metaTag) return;
