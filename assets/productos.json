@@ -183,13 +183,13 @@
             }
         },
         {
-            "id": "hopkin",
+            "id": "fauna",
             "tipo": "bebida",
             "titulo": "Cervezas Artesanal",
             "carpeta": "bebidas",
-            "precio_id": "hopkin",
+            "precio_id": "fauna",
             "imagenes": {
-                "item": "hopkin.avif"
+                "item": "fauna.avif"
             }
         }
     ]
