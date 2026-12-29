@@ -13,6 +13,7 @@ const buscarProducto = document.getElementById("buscarProducto");
 const filtroTipo = document.getElementById("filtroTipo");
 
 const btnCerrarSesion = document.getElementById("btnCerrarSesion");
+const btnVolver = document.getElementById("btnVolver");
 const plataforma = navigator.userAgent;
 const menuToggle = document.querySelector(".menu-toggle");
 const menu = document.querySelector(".menu");
@@ -21,6 +22,15 @@ const todosss = document.querySelectorAll(
   "div:not(.menu-container), header p, .menu-section",
 );
 let tiene = "";
+
+/* =========================
+   VOLVER
+========================= */
+
+btnVolver.addEventListener("click", function () {
+  window.location.href = "index.html";
+});
+
 //removemos la clase active
 todosss.forEach((element) => {
   //le añadimos el evento "onClick"  a cada elemento

@@ -1,12 +1,14 @@
 "use strict";
 
-const API_BASE = window.API_BASE || "https://rapido-sabroso.onrender.com";
+const API_BASE = window.API_BASE || "https://rapido-sabroso-3nsy.onrender.com";
 
 const TOKEN_STORAGE_KEY = "editor_token";
 
 /* =========================
    ELEMENTOS
 ========================= */
+const contenedor = document.querySelector(".contenedor");
+const loginSection = document.getElementById("loginSection");
 
 const formProducto = document.getElementById("formProducto");
 
@@ -75,6 +77,67 @@ if (plataforma.includes("Win")) {
       menu.classList.add("active");
     }
   });
+}
+
+let token2 = sessionStorage.getItem("editor_token");
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+loginForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  loginError.textContent = "";
+
+  const usuario = document.getElementById("usuario").value.trim();
+
+  const password = document.getElementById("password").value;
+
+  try {
+    const respuesta = await fetch(`${API_BASE}/api/editor/login`, {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json",
+      },
+
+      body: JSON.stringify({
+        usuario,
+        password,
+      }),
+    });
+
+    const datos = await respuesta.json();
+    console.log(datos);
+
+    if (!respuesta.ok) {
+      throw new Error(datos.error || "Usuario o contraseña incorrectos");
+    }
+
+    token2 = datos.token;
+
+    sessionStorage.setItem("editor_token", token2);
+
+    mostrarEditor();
+
+    cargarDatos();
+  } catch (error) {
+    console.error(error);
+
+    loginError.textContent = error.message || "No se pudo iniciar sesión";
+  }
+});
+
+/* =====================================================
+   MOSTRAR EDITOR
+===================================================== */
+
+function mostrarEditor() {
+  loginSection.classList.add("oculto");
+  document.querySelector("header").classList.add("oculto");
+
+  contenedor.classList.remove("oculto");
 }
 
 /* =========================
