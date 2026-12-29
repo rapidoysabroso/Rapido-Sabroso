@@ -191,6 +191,13 @@
             "imagenes": {
                 "item": "fauna.avif"
             }
+        },
+        {
+            "id": "sfgd",
+            "titulo": "SFGD",
+            "tipo": "comida",
+            "carpeta": "SFGD",
+            "imagenes": []
         }
     ]
 }
