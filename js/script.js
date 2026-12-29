@@ -587,7 +587,7 @@ async function cargarBebidas() {
         />
 
         <img
-          src="Imagenes/${prod.carpeta}/${prod.imagenes.item}"
+          src="https://rapidoysabroso.github.io/Rapido-Sabroso/Imagenes/${prod.carpeta}/${prod.imagenes.item}"
           class="Img1"
           id="Img1"
           alt=""
