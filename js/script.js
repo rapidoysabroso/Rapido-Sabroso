@@ -4,6 +4,7 @@ const instagram = document.querySelector("#Instagram");
 const ubicacion = document.querySelector("#Ubicacion");
 //const price = document.querySelectorAll(".price");
 const page = document.querySelector("#page a");
+const urlImagenes = "https://rapidoysabroso.github.io/Rapido-Sabroso";
 //const metaContent = document.querySelector('meta[name="description"]');
 //const ContMeta =
 //"Cumen Truck ofrece una deliciosa variedad de comidas rápidas, incluyendo hamburguesas, tacos y panchos, elaborados con ingredientes frescos y de calidad. Disfruta de opciones como la Hamburguesa de Cordero con cebolla caramelizada y alioli, o el Taco Veggie con verduras salteadas, todo a precios accesibles. ¡El buen sabor te espera en Cumen Truck!";
@@ -78,9 +79,15 @@ function cargarImg() {
     for (let c = 0; c < nodo1.length; c++) {
       var nodoImg = document.createElement("img");
       if (plataforma.includes("Win")) {
-        nodoImg.setAttribute("src", "Imagenes/logo-transparente.avif");
+        nodoImg.setAttribute(
+          "src",
+          `${urlImagenes}/Imagenes/logo-transparente.avif`,
+        );
       } else if (plataforma.includes("Android")) {
-        nodoImg.setAttribute("src", "Imagenes/logo-transparente-266x100.avif");
+        nodoImg.setAttribute(
+          "src",
+          `${urlImagenes}/Imagenes/logo-transparente-266x100.avif`,
+        );
       }
       nodoImg.id = "img-item-" + c;
       nodo1[c].appendChild(nodoImg);
@@ -377,7 +384,7 @@ function CargaAbout() {
     imgabout.style.backgroundSize = "cover";
     imgabout.style.backgroundRepeat = "no-repeat";
     if (plataforma.includes("Android")) {
-      imgabout.src = "Imagenes/about-baja.avif";
+      imgabout.src = `${urlImagenes}/Imagenes/about-baja.avif`;
       imgabout.alt = "About-Baja";
     } else if (plataforma.includes("Win")) {
       imgabout.src = urlAbout;
@@ -426,60 +433,60 @@ function sisi() {
 }
 
 //let contenedor;
-async function cargarProductos3(tipoPermitido = "comida") {
-  const contenedor = document.getElementById("menu-section");
-  contenedor.innerHTML = ""; // limpieza por seguridad
+// async function cargarProductos3(tipoPermitido = "comida") {
+//   const contenedor = document.getElementById("menu-section");
+//   contenedor.innerHTML = ""; // limpieza por seguridad
 
-  try {
-    const res = await fetch("assets/productos.json");
-    const data = await res.json();
+//   try {
+//     const res = await fetch("assets/productos.json");
+//     const data = await res.json();
 
-    const productosFiltrados = data.productos.filter(
-      (prod) => prod.tipo === tipoPermitido,
-    );
+//     const productosFiltrados = data.productos.filter(
+//       (prod) => prod.tipo === tipoPermitido,
+//     );
 
-    productosFiltrados.forEach((prod, index) => {
-      const article = document.createElement("article");
-      article.className = "menu-item";
-      article.id = `logo-item${index}`;
+//     productosFiltrados.forEach((prod, index) => {
+//       const article = document.createElement("article");
+//       article.className = "menu-item";
+//       article.id = `logo-item${index}`;
 
-      article.innerHTML = `
-        ${
-          prod.imagenes.principal
-            ? `
-          <img src="Imagenes/${prod.carpeta}/${prod.imagenes.principal}" 
-               class="${prod.id}" id="${prod.id}" fetchpriority="high">
-        `
-            : ""
-        }
+//       article.innerHTML = `
+//         ${
+//           prod.imagenes.principal
+//             ? `
+//           <img src="Imagenes/${prod.carpeta}/${prod.imagenes.principal}"
+//                class="${prod.id}" id="${prod.id}" fetchpriority="high">
+//         `
+//             : ""
+//         }
 
-        <img src="Imagenes/fondo-img.avif" class="FondoImg">
+//         <img src="Imagenes/fondo-img.avif" class="FondoImg">
 
-        <img src="Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
+//         <img src="Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
 
-        ${
-          prod.imagenes.texto
-            ? `
-          <img src="Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
-        `
-            : ""
-        }
+//         ${
+//           prod.imagenes.texto
+//             ? `
+//           <img src="Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
+//         `
+//             : ""
+//         }
 
-        <h3>${prod.titulo}</h3>
-        ${prod.descripcion ? `<p>${prod.descripcion}</p>` : ""}
-        <p class="price" id="${prod.id}"></p>
-      `;
+//         <h3>${prod.titulo}</h3>
+//         ${prod.descripcion ? `<p>${prod.descripcion}</p>` : ""}
+//         <p class="price" id="${prod.id}"></p>
+//       `;
 
-      contenedor.appendChild(article);
-    });
+//       contenedor.appendChild(article);
+//     });
 
-    cargarImg();
-    inicializarDetalleMobile();
-    CargaPrecios();
-  } catch (error) {
-    console.error("Error cargando productos:", error);
-  }
-}
+//     cargarImg();
+//     inicializarDetalleMobile();
+//     CargaPrecios();
+//   } catch (error) {
+//     console.error("Error cargando productos:", error);
+//   }
+// }
 
 // Funcion nueva para cargar productos desde la API
 async function cargarProductos(tipoPermitido = "comida") {
@@ -512,20 +519,20 @@ async function cargarProductos(tipoPermitido = "comida") {
         ${
           prod.imagenes.principal
             ? `
-          <img src="Imagenes/${prod.carpeta}/${prod.imagenes.principal}" 
+          <img src="${urlImagenes}/Imagenes/${prod.carpeta}/${prod.imagenes.principal}" 
                class="${prod.id}" id="${prod.id}" fetchpriority="high">
         `
             : ""
         }
 
-        <img src="Imagenes/fondo-img.avif" class="FondoImg">
+        <img src="${urlImagenes}/Imagenes/fondo-img.avif" class="FondoImg">
 
-        <img src="Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
+        <img src="${urlImagenes}/Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
 
         ${
           prod.imagenes.texto
             ? `
-          <img src="Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
+          <img src="${urlImagenes}/Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
         `
             : ""
         }
@@ -580,14 +587,14 @@ async function cargarBebidas() {
         <h3>${prod.titulo}</h3>
 
         <img
-          src="Imagenes/fondo-img.avif"
+          src="${urlImagenes}/Imagenes/fondo-img.avif"
           class="FondoImg"
           id="FondoImg"
           alt=""
         />
 
         <img
-          src="Imagenes/${prod.carpeta}/${prod.imagenes.item}"
+          src="${urlImagenes}/Imagenes/${prod.carpeta}/${prod.imagenes.item}"
           class="Img1"
           id="Img1"
           alt=""
@@ -648,40 +655,40 @@ function invertirFondos() {
   });
 }
 
-async function cargarProductos2() {
-  const contenedor = document.getElementById("menu-section");
+// async function cargarProductos2() {
+//   const contenedor = document.getElementById("menu-section");
 
-  try {
-    const res = await fetch("assets/productos.json");
-    const data = await res.json();
+//   try {
+//     const res = await fetch("assets/productos.json");
+//     const data = await res.json();
 
-    data.productos.forEach((prod, index) => {
-      const article = document.createElement("article");
-      article.className = "menu-item";
-      article.id = `logo-item${index}`;
+//     data.productos.forEach((prod, index) => {
+//       const article = document.createElement("article");
+//       article.className = "menu-item";
+//       article.id = `logo-item${index}`;
 
-      article.innerHTML = `
-                  <img src="Imagenes/${prod.carpeta}/${prod.imagenes.principal}" class="${prod.id}" id="${prod.id}">
-                  <img src="Imagenes/fondo-img.avif" class="FondoImg">
-                  <img src="Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
-                  <img src="Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
-  
-                  <h3>${prod.titulo}</h3>
-                  <p>${prod.descripcion}</p>
-                  <p class="price" id="${prod.id}"></p>
-              `;
+//       article.innerHTML = `
+//                   <img src="Imagenes/${prod.carpeta}/${prod.imagenes.principal}" class="${prod.id}" id="${prod.id}">
+//                   <img src="Imagenes/fondo-img.avif" class="FondoImg">
+//                   <img src="Imagenes/${prod.carpeta}/${prod.imagenes.item}" class="Img1">
+//                   <img src="Imagenes/${prod.carpeta}/${prod.imagenes.texto}" class="Img2">
 
-      contenedor.appendChild(article);
-    });
+//                   <h3>${prod.titulo}</h3>
+//                   <p>${prod.descripcion}</p>
+//                   <p class="price" id="${prod.id}"></p>
+//               `;
 
-    // 🔹 luego de crear los items, cargamos precios e imágenes extra
-    cargarImg();
-    inicializarDetalleMobile();
-    CargaPrecios();
-  } catch (error) {
-    console.error("Error cargando productos:", error);
-  }
-}
+//       contenedor.appendChild(article);
+//     });
+
+//     // 🔹 luego de crear los items, cargamos precios e imágenes extra
+//     cargarImg();
+//     inicializarDetalleMobile();
+//     CargaPrecios();
+//   } catch (error) {
+//     console.error("Error cargando productos:", error);
+//   }
+// }
 
 function inicializarDetalleMobile() {
   if (!esMovil()) return;
@@ -750,7 +757,7 @@ function inicializarDetalleMobile() {
 
         // Mostrar información detallada
         const detailContent = `
-                    <img src="Imagenes/logo-transparente.avif" alt="" id="FondoImg" class="FondoImg">
+                    <img src="${urlImagenes}/Imagenes/logo-transparente.avif" alt="" id="FondoImg" class="FondoImg">
                     <div class="descContent">
                         <h2>${item.querySelector("h3").textContent}</h2>
                         <!-- <p>${

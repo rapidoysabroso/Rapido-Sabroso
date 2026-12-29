@@ -2,11 +2,17 @@
   box-sizing: border-box;
 }
 
-body {
+/* body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #111;
   color: white;
+} */
+body {
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: #f9fafb;
 }
 #jaja {
   height: 100px;
@@ -169,9 +175,12 @@ body {
 }
 
 .campo {
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 
   text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .campo label {
@@ -180,6 +189,7 @@ body {
   margin-bottom: 7px;
 
   font-weight: bold;
+  font-size: 14px;
 }
 
 .campo input,
@@ -190,7 +200,8 @@ body {
 
   padding: 12px;
 
-  border: 1px solid #444;
+  /* border: 1px solid #444; */
+  border: 1px solid #4b5563;
 
   border-radius: 8px;
 
@@ -199,6 +210,13 @@ body {
   color: white;
 
   font-size: 16px;
+}
+
+#usuario,
+#password {
+  background: #111827;
+  font-size: 14px;
+  padding: 11px 13px;
 }
 
 .login-box button,
@@ -273,6 +291,10 @@ button:hover {
   color: #aaa;
 }
 
+.btnContainer {
+  z-index: 20;
+}
+
 #btnCerrarSesion {
   padding: 10px 15px;
 
@@ -286,6 +308,28 @@ button:hover {
 
   cursor: pointer;
   z-index: 10;
+}
+
+.btn-volver {
+  border: none;
+
+  background: #374151;
+  color: white;
+
+  padding: 10px 18px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  font-size: 14px;
+
+  transition: 0.2s;
+  z-index: 10;
+}
+
+.btn-volver:hover {
+  background: #4b5563;
 }
 
 .editor-content {
@@ -371,7 +415,9 @@ button:hover {
     align-items: flex-start;
   } */
   #jaja {
-    width: 90%;
+    /* width: 90%; */
+    margin-bottom: 5px;
+    padding: 0;
   }
   #jaja .menu-toggle {
     font-size: 20px;
@@ -385,17 +431,35 @@ button:hover {
   #jaja .menu a {
     font-size: 10px;
   }
+  .editor-header {
+    align-items: unset;
+  }
   .editor-header .logo {
     width: unset;
     height: unset;
     right: 0;
     top: 25px;
   }
+  .btnContainer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    gap: 2px;
+    /* bottom: 0; */
+    /* top: 0; */
+    /* margin: auto; */
+  }
 
-  #btnCerrarSesion {
-    padding: unset;
-    margin: auto auto 0 auto;
+  #btnCerrarSesion,
+  .btn-volver {
+    width: 100px;
+    background: #374151;
+    padding: 5px;
+    margin: 0;
     z-index: 10;
+    border: none;
+    font-size: 14px;
   }
 
   .editor-header .logo img {
@@ -406,6 +470,9 @@ button:hover {
     /* height: 50%; */
     /* right: 0; */
     /* left: 0; */
+  }
+  .login-container {
+    padding: 0;
   }
 
   .editor-toolbar {
@@ -420,9 +487,9 @@ button:hover {
     gap: 10px;
   }
   .menu.active {
-    width: 70px;
+    /* width: 70px; */
     opacity: 0.8;
-    right: 20px;
+    right: 0;
     display: flex;
     /* right: 2rem; */
   }
@@ -436,6 +503,15 @@ button:hover {
     /* height: 40px; */
     justify-content: center;
     align-items: center;
+  }
+  .menu ul {
+    display: flex;
+  }
+  .menu li {
+    border-right: 1px solid #444;
+  }
+  .menu li:last-child {
+    border-right: none;
   }
 
   .acciones {
