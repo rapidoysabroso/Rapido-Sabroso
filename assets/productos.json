@@ -198,9 +198,9 @@
             "tipo": "comida",
             "precio_id": "choripan",
             "carpeta": "Choripan",
-            "imagenes": [
+            "imagenes": {
                 "item": "1000351257.jpg"
-            ]
+            }
         }
     ]
 }
