@@ -199,7 +199,7 @@
             "precio_id": "choripan",
             "carpeta": "Choripan",
             "imagenes": {
-                "item": "1000351257.jpg"
+                "principal": "1000351257.jpg"
             }
         }
     ]
