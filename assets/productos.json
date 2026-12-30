@@ -191,6 +191,15 @@
             "imagenes": {
                 "item": "fauna.avif"
             }
+        },
+        {
+            "id": "choripan",
+            "titulo": "Choripan",
+            "tipo": "comida",
+            "carpeta": "Choripan",
+            "imagenes": [
+                "1000351257.jpg"
+            ]
         }
     ]
 }
