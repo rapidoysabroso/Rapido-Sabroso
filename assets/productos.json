@@ -196,7 +196,7 @@
             "id": "choripan",
             "titulo": "Choripan",
             "tipo": "comida",
-"descripcion": "Choripan",
+            "descripcion": "Choripan",
             "precio_id": "choripan",
             "carpeta": "Choripan",
             "imagenes": {
